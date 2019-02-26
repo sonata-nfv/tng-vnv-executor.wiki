@@ -1,4 +1,4 @@
-Swagger UI can be accessed by 
+Swagger UI URL:
 http://server:port/swagger-ui.html
 
 ![SwaggerUI](images/SwaggerUI.png)
