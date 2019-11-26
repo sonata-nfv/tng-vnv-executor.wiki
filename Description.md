@@ -9,6 +9,23 @@ The next picture shows an example of the translation between the test descriptor
 
 Once the test is finished, the Executor check the Validation and Verification conditions, stores the results in the VnV repository and generates a "Completion Test Response" to the Curator component.
 
+##### NFS
+When NFS is enabled in executor, new parameters are included in the docker-compose file to allow probes (containers) from a test to can be deployed in another machine than the V&V's:
+
+````
+  ...
+  volumes:
+    ...
+    - data:/output
+volumes:
+  data:
+    driver: local
+    driver_opts:
+      type: nfs
+      device: :/executor/tests/c95d30dd-0cae-4d4e-a803-013ba516fc90/output
+      o: addr=localhost,rw
+````
+
 # VnV Executor Input Example
 
 ``` json
@@ -186,6 +203,8 @@ Once the test is finished, the Executor check the Validation and Verification co
 		"network_service_descriptor_uuid": "5b02b0dd-f7dc-4a7a-919b-414582e2a678",
 		"service_instance_uuid": "d54bcfb6-ab05-495a-85c7-e462fd096be9"
 	},
+        "service_instantiation_time": 559.1157853603363,
+        "execution_host": "ip_host",
 	"callbacks": [
 		{
 			"name": "running",
