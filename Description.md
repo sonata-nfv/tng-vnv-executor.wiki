@@ -9,8 +9,9 @@ The next picture shows an example of the translation between the test descriptor
 
 Once the test is finished, the Executor check the Validation and Verification conditions, stores the results in the VnV repository and generates a "Completion Test Response" to the Curator component.
 
-##### NFS
-When NFS is enabled in executor, new parameters are included in the docker-compose file to allow probes (containers) from a test to can be deployed in another machine than the V&V's:
+##### EXECUTION_HOST: Deploy in other machines
+
+Executor has the ability to deploy probe's containers in other machines than the V&V's. There is an environment variable to enable/disable the use of a configured NFS server. The generated docker-compose file is automatically adapted to enable its use. 
 
 ````
   ...
@@ -25,6 +26,8 @@ volumes:
       device: :/executor/tests/c95d30dd-0cae-4d4e-a803-013ba516fc90/output
       o: addr=localhost,rw
 ````
+
+Files and results are shared between executor and execution hosts via NFS.
 
 # VnV Executor Input Example
 
