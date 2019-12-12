@@ -9,9 +9,12 @@ The next picture shows an example of the translation between the test descriptor
 
 Once the test is finished, the Executor check the Validation and Verification conditions, stores the results in the VnV repository and generates a "Completion Test Response" to the Curator component.
 
-##### EXECUTION_HOST: Deploy in other machines
+##### EXECUTION_HOST
 
-Executor has the ability to deploy probe's containers in other machines than the V&V's. There is an environment variable to enable/disable the use of a configured NFS server. The generated docker-compose file is automatically adapted to enable its use. 
+With the Release 5.1 new features, Executor has the ability to deploy probe's containers in other machines than the V&V one. 
+If the EXECUTION_HOST is included in the test descriptor the probe's docker containers are instantiated in the provided EXECUTION_HOST using the configured NFS server to share the results files between the probes and the executor itself. 
+
+The generated docker-compose file is automatically adapted to enable the use of the NFS server. 
 
 ````
   ...
