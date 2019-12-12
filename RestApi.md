@@ -1,4 +1,6 @@
-API Reference: [swagger.json](https://github.com/sonata-nfv/tng-vnv-executor/blob/master/doc/swagger.json)
+API Reference: 
+* [tng-doc](https://sonata-nfv.github.io/tng-doc/?urls.primaryName=5GTANGO%20V%26V%20Executor%20API%20v1)
+* [swagger.json](https://github.com/sonata-nfv/tng-vnv-executor/blob/master/doc/swagger.json)
 
 Swagger UI URL:
 http://server:port/swagger-ui.html
